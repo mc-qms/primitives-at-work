@@ -15,7 +15,7 @@ st.markdown(
     "was always that an AI expands them back into full working rules. "
     "The catch: expanding them yourself means copying the concepts "
     "into a chat window and doing homework, and nobody's attention "
-    "span survives homework. So this page does the homework.\n\n"
+    "span survives homework.\n\n"
     "Pick an industry and watch the same 34 concepts put on its "
     "clothes. The concepts don't change. The dialect does."
 )
