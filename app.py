@@ -5,6 +5,8 @@ st.set_page_config(page_title="Primitives at Work", page_icon="🧩",
 
 from primitives.core import DEFAULT_MODEL, expand_industry
 from primitives.exhibits import EXHIBITS
+from primitives.gallery import load_published, save_pending
+from primitives.gallery_seed import SEED
 from primitives.registry import REGISTRY, NOTES
 
 st.title("Primitives at Work")
@@ -98,18 +100,84 @@ if st.button("Expand the primitives", type="primary"):
                 industry.strip(), api_key, expand_prompt, audit_prompt,
                 model=model)
         if expansions is None:
+            st.session_state.pop("last_live", None)
             st.error("The expansion didn't come back in a form the "
                      "page can verify, so nothing is shown. Try again.")
         else:
-            if status == "repaired":
-                st.caption("The fidelity audit flagged drift in at "
-                           "least one expansion; those were "
-                           "re-expanded before display.")
-            elif status == "unrepaired":
-                st.caption("The fidelity audit flagged drift and the "
-                           "bounded repair did not verify, so the "
-                           "original expansions are shown as-is.")
-            render(expansions)
+            st.session_state["last_live"] = (
+                industry.strip(), expansions, status)
+
+last_live = st.session_state.get("last_live")
+if last_live:
+    live_industry, live_expansions, live_status = last_live
+    if live_status == "repaired":
+        st.caption("The fidelity audit flagged drift in at least "
+                   "one expansion; those were re-expanded before "
+                   "display.")
+    elif live_status == "unrepaired":
+        st.caption("The fidelity audit flagged drift and the "
+                   "bounded repair did not verify, so the original "
+                   "expansions are shown as-is.")
+    render(live_expansions)
+
+    gallery_token = secret("GALLERY_TOKEN")
+    if gallery_token and live_status in ("clean", "repaired"):
+        if st.button(f"Save {live_industry} to the gallery",
+                     key="save-gallery"):
+            try:
+                outcome = save_pending(gallery_token, live_industry,
+                                       live_expansions, live_status)
+            except Exception:
+                outcome = "error"
+            if outcome == "saved":
+                st.success("Saved. It joins the shelf below after a "
+                           "quick review by the author.")
+            elif outcome == "duplicate":
+                st.info("That industry is already on the shelf or "
+                        "waiting for review.")
+            elif outcome == "blocked":
+                st.info("That industry can't be saved to the "
+                        "gallery.")
+            else:
+                st.error("The save didn't go through. The expansion "
+                         "above is unaffected.")
+
+st.divider()
+
+# --- Gallery --------------------------------------------------------
+
+st.subheader("The gallery")
+st.markdown("Expansions saved from live runs, kept for the next "
+            "visitor. A save joins the shelf only after it passes "
+            "the fidelity audit and a quick review by the author.")
+
+
+@st.cache_data(ttl=120, show_spinner=False)
+def published_entries():
+    return load_published()
+
+
+gallery_entries = SEED + published_entries()
+open_gallery = st.session_state.get("gallery_pick")
+for i in range(0, len(gallery_entries), 3):
+    row = gallery_entries[i:i + 3]
+    for col, entry in zip(st.columns(3), row):
+        with col:
+            name = entry["industry"]
+            kind = ("primary" if open_gallery == name
+                    else "secondary")
+            if st.button(name, key=f"gal-{name}", type=kind,
+                         use_container_width=True):
+                st.session_state["gallery_pick"] = (
+                    None if open_gallery == name else name)
+                st.rerun()
+
+if open_gallery:
+    for entry in gallery_entries:
+        if entry["industry"] == open_gallery:
+            st.caption(entry.get("origin", ""))
+            render(entry["expansions"])
+            break
 
 st.divider()
 st.caption(

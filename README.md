@@ -20,6 +20,11 @@ This app does that expansion in front of you: pick a pre-made industry
   compares each expansion against the registry notes; one bounded
   repair re-expands anything the audit flags. Nothing that fails the
   gate is rendered.
+- **The gallery** keeps expansions saved from live runs for the next
+  visitor. Only a run that passes the fidelity audit can be saved;
+  saves wait in a separate data repo until the author publishes them,
+  so a save never redeploys the app. The Funeral Homes expansion from
+  the first live run is the gallery's first entry.
 - The live prompts and the API key live in the deployment's Streamlit
   Secrets, not in this repo — the same pattern as the author's other
   demos. The concepts are public; the operative instruction craft is
