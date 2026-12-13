@@ -11,14 +11,14 @@ from primitives.registry import REGISTRY, NOTES
 
 st.title("Primitives at Work")
 st.markdown(
-    "Thirty-four small concepts for governing AI agents, written once "
+    "Thirty-three small concepts for governing AI agents, written once "
     "in a [public registry](https://github.com/mc-qms/"
     "qms-agent-governance) - deliberately compressed, because the idea "
     "was always that an AI expands them back into full working rules. "
     "The catch: expanding them yourself means copying the concepts "
     "into a chat window and doing homework, and nobody's attention "
     "span survives homework.\n\n"
-    "Pick an industry and watch the same 34 concepts put on its "
+    "Pick an industry and watch the same 33 concepts put on its "
     "clothes. The concepts don't change. The dialect does."
 )
 

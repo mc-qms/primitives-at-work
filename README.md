@@ -1,6 +1,6 @@
 # Primitives at Work
 
-Thirty-four small concepts for governing AI agents — the
+Thirty-three small concepts for governing AI agents — the
 [Semantic Primitives](https://github.com/mc-qms/qms-agent-governance) —
 expanded live into any industry's working dialect.
 
@@ -14,7 +14,7 @@ This app does that expansion in front of you: pick a pre-made industry
 
 - **Exhibits** are fixed text, expanded and checked by hand. No model
   runs to display them.
-- **Live mode** is one function: an expansion call renders all 34
+- **Live mode** is one function: an expansion call renders all 33
   primitives into the requested industry; a code gate verifies the
   response covers every primitive exactly once; a fidelity audit
   compares each expansion against the registry notes; one bounded

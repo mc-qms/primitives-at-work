@@ -1,4 +1,4 @@
-"""Fixed exhibit expansions: the 34 primitives in three industries.
+"""Fixed exhibit expansions: the 33 primitives in three industries.
 
 Written once, verified against the registry notes, and rendered with
 no model call - the same role the fixed examples play in Picture This.
@@ -37,7 +37,6 @@ BIOPHARMA = {
     "Flag and Route": "Anything the agent can't resolve is flagged and routed to the role that owns it - a specification question to QA, a data question to the lab - never parked in the agent's own judgment.",
     "Pattern Sweep": "One wrong unit found in a document triggers a sweep of the whole document for the same error - and for its consequences in the criteria, the references, and the revision history.",
     "Proportionate Writing with Omissions": "The template is a ceiling, not a quota: a minor deviation gets a minor document, and sections that don't apply stay blank instead of being filled with ceremonial prose.",
-    "Material-Bound History Conservation": "A resin lot's history - its uses, its cumulative cycles, its excursions - travels with the material across containers and documents. Repackaging doesn't reset its past.",
     "Preserve Control Intent": "When a procedure is revised, the reason each control exists survives the edit. A step may be reworded; the protection it was built for may not be quietly edited away.",
     "No Implied Approval": "Silence is not sign-off. A draft the agent produced is unapproved until a named human approves it, and the agent never writes as if review happened because nobody objected.",
 }
@@ -74,7 +73,6 @@ AEROSPACE = {
     "Flag and Route": "A drawing ambiguity routes to engineering; a process question routes to manufacturing. The agent is a dispatcher for its own uncertainties, not a decider.",
     "Pattern Sweep": "A single wrong revision letter found anywhere means the entire package gets swept for revision errors, not just the page where it surfaced.",
     "Proportionate Writing with Omissions": "A simple part gets a simple package. Non-applicable sections are marked and left empty - padding a record to look thorough is its own kind of nonconformance.",
-    "Material-Bound History Conservation": "A part's stress history follows the part: over-torques, rework, and exposure stay attached through every re-tagging and transfer.",
     "Preserve Control Intent": "Rewriting an inspection step is fine; weakening what it catches is not. The intent of the control is part of the control.",
     "No Implied Approval": "An unreviewed package is an unreviewed package, however long it has sat in the inbox. Approval is an act, not an absence of complaint.",
 }
@@ -111,7 +109,6 @@ FARMING = {
     "Flag and Route": "A sick-animal question routes to the vet; a label question routes to the extension office. The agent knows which gate each problem leaves by.",
     "Pattern Sweep": "One mislabeled chemical tote means every tote gets checked, and the logs that referenced the wrong name get swept too.",
     "Proportionate Writing with Omissions": "A one-day repair doesn't need a ten-page report. The form's unused sections stay unused; the record is sized to the event.",
-    "Material-Bound History Conservation": "A field's history - what was sprayed, what was planted, the year it flooded - belongs to the field and carries across leases, owners, and record systems.",
     "Preserve Control Intent": "You can change how the gate log is kept, but the point of the gate log - knowing what moved between pastures, and when - survives every rewrite.",
     "No Implied Approval": "The plan the agent drafted for spring planting is a draft until you say it's the plan. It won't start ordering seed on your silence.",
 }

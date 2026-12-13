@@ -1,6 +1,6 @@
 """Primitives at Work - live expansion pipeline.
 
-One input (an industry), one function (expand), one output (the 34
+One input (an industry), one function (expand), one output (the 33
 primitives in that industry's dialect). The exhibits are fixed text;
 this module is only for industries a visitor types in.
 
@@ -8,7 +8,7 @@ Pipeline, following the governed shape of the fleet:
 
   1. EXPAND - one model call expands every primitive against the
      registry text, in a rigid per-primitive block format.
-  2. GATE (in code) - the response must cover all 34 registry names,
+  2. GATE (in code) - the response must cover all 33 registry names,
      exactly once each. Anything else is not an expansion and is
      never rendered.
   3. AUDIT - a second call compares each expansion against the

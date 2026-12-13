@@ -1,7 +1,7 @@
 """The Semantic Primitives registry, as data.
 
 Mirrors the published registry (github.com/mc-qms/qms-agent-governance,
-sp.md) at 34 primitives in five categories. Each entry is a name and,
+sp.md) at 33 primitives in five categories. Each entry is a name and,
 where the registry carries one, a disambiguation note. The notes are
 not definitions; they steer expansion toward the intended operational
 behavior. This module is the single source the app renders and the
@@ -87,10 +87,6 @@ REGISTRY = [
          "Treat the template as a ceiling; right-size the document to "
          "the actual risk and leave non-applicable sections entirely "
          "blank."),
-        ("Material-Bound History Conservation",
-         "Rules, limits, and cumulative stress histories attach to the "
-         "physical material itself and transfer with it, independent of "
-         "container or document changes."),
         ("Preserve Control Intent", None),
         ("No Implied Approval", None),
     ]),
